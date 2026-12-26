@@ -19,6 +19,7 @@ local CONFIG = {
 
 local playerData = {}
 local currentOrders = {}
+local getState
 local working = {}
 
 local function makePart(parent, name, size, position, color, material)
@@ -117,7 +118,7 @@ local function getOrder(level)
 	return available[math.random(1, #available)]
 end
 
-function getState(player)
+getState = function(player)
 	local data = playerData[player]
 	if not data then return nil end
 	local order = currentOrders[player]
