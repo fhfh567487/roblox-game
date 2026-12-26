@@ -37,6 +37,31 @@ local function makePart(parent, name, size, position, color, material)
 end
 
 local function buildOffice()
+
+	-- Safety ground: prevents falling even if the office build is delayed.
+	local safetyGround = workspace:FindFirstChild("SafetyGround")
+	if safetyGround then safetyGround:Destroy() end
+	safetyGround = Instance.new("Part")
+	safetyGround.Name = "SafetyGround"
+	safetyGround.Size = Vector3.new(500, 2, 500)
+	safetyGround.Position = Vector3.new(0, -4, 0)
+	safetyGround.Anchored = true
+	safetyGround.Color = Color3.fromRGB(90, 190, 120)
+	safetyGround.Material = Enum.Material.Grass
+	safetyGround.Parent = workspace
+
+	-- Always create a known spawn point on the safety ground.
+	local guaranteedSpawn = workspace:FindFirstChild("OfficeSpawn")
+	if not guaranteedSpawn then
+		guaranteedSpawn = Instance.new("SpawnLocation")
+		guaranteedSpawn.Name = "OfficeSpawn"
+	end
+	guaranteedSpawn.Size = Vector3.new(8, 1, 8)
+	guaranteedSpawn.Position = Vector3.new(0, 0.5, 8)
+	guaranteedSpawn.Anchored = true
+	guaranteedSpawn.Neutral = true
+	guaranteedSpawn.Enabled = true
+	guaranteedSpawn.Parent = workspace
 	local old = workspace:FindFirstChild("StarterOffice")
 	if old then old:Destroy() end
 
