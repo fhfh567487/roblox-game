@@ -1,11 +1,29 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local remote = ReplicatedStorage:WaitForChild("SimulatorRemote")
 
 player.CameraMode = Enum.CameraMode.LockFirstPerson
+player.CameraMinZoomDistance = 0.5
+player.CameraMaxZoomDistance = 0.5
+
+local function setComputerMode(enabled)
+	if enabled then
+		-- Keep the view at first-person distance, but release the cursor for UI.
+		player.CameraMode = Enum.CameraMode.Classic
+		player.CameraMinZoomDistance = 0.5
+		player.CameraMaxZoomDistance = 0.5
+		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+		UserInputService.MouseIconEnabled = true
+	else
+		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+		UserInputService.MouseIconEnabled = false
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
+	end
+end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "WebDeveloperSimulatorUI"
@@ -127,13 +145,24 @@ upgradeButton.MouseButton1Click:Connect(function()
 	remote:FireServer("Upgrade")
 end)
 
-close.MouseButton1Click:Connect(function()
+local function closeComputerPanel()
 	panel.Visible = false
+	setComputerMode(false)
+end
+
+close.MouseButton1Click:Connect(closeComputerPanel)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.Escape and panel.Visible then
+		closeComputerPanel()
+	end
 end)
 
 remote.OnClientEvent:Connect(function(kind, state, message)
 	if kind == "Open" then
 		panel.Visible = true
+		setComputerMode(true)
 		render(state, message)
 	elseif kind == "State" then
 		render(state, message)
