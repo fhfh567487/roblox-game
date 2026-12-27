@@ -16,6 +16,17 @@ jobs:
           unzip -o /tmp/rojo.zip -d /tmp/rojo
           sudo install /tmp/rojo/rojo /usr/local/bin/rojo
           rojo --version
+      - name: Validate Luau scripts
+        run: |
+          curl -fL "https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip" -o /tmp/luau.zip
+          mkdir -p /tmp/luau-bin
+          unzip -o /tmp/luau.zip -d /tmp/luau-bin
+          COMPILER="$(find /tmp/luau-bin -type f -name 'luau-compile' -print -quit)"
+          test -n "$COMPILER"
+          chmod +x "$COMPILER"
+          "$COMPILER" src/server/Main.server.lua > /dev/null
+          "$COMPILER" src/client/Main.client.lua > /dev/null
+          "$COMPILER" src/world/SafetyBootstrap.server.lua > /dev/null
       - name: Build place
         run: rojo build default.project.json -o IslandAfterTheStorm.rbxl
       - name: Publish latest build
