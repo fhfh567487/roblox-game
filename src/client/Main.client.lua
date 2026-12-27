@@ -204,7 +204,7 @@ remote.OnClientEvent:Connect(function(kind,a,b)
  if kind=="Update" then
   render(a)
   if b and b~="" then showToast(b) end
- elseif kind=="OpenCraft" then
+ elseif kind=="OpenCraft" or kind=="OpenCampfire" then
   render(a)
   craft.Visible=true
  elseif kind=="Notice" then
