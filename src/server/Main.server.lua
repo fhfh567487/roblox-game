@@ -244,6 +244,11 @@ Players.PlayerAdded:Connect(function(player)
  if d.shelter then task.delay(2,function()
   if player.Parent then
    -- Restore shelter through the same construction routine without charging twice.
+   -- Reimburse the stored construction cost before calling the normal builder.
+   d.wood+=20
+   d.stone+=10
+   player.leaderstats.Дерево.Value=d.wood
+   player.leaderstats.Камень.Value=d.stone
    d.shelter=false
    placeShelter(player)
   end
