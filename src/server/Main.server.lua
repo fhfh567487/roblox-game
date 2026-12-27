@@ -121,16 +121,8 @@ local function buildIsland()
   Color3.fromRGB(91,170,83), Enum.Material.Grass)
 
  -- A raised, wide arrival pad is placed directly over the solid ground.
- local spawn = Instance.new("SpawnLocation")
- spawn.Name = "SafeIslandSpawn"
- spawn.Size = Vector3.new(22, 1, 22)
- spawn.Position = Vector3.new(0, 1.25, 0)
- spawn.Anchored = true
- spawn.Neutral = true
- spawn.Duration = 0
- spawn.Color = Color3.fromRGB(245, 205, 95)
- spawn.Material = Enum.Material.Neon
- spawn.Parent = world
+ -- SpawnLocation is created by the independent safety script so Roblox has
+ -- exactly one spawn and cannot choose an isolated fallback pad.
 
  -- Low cliffs and a few hills make the island feel less like a flat test map.
  for i=1,18 do
