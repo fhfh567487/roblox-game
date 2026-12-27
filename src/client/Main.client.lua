@@ -5,6 +5,13 @@ local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local remote = ReplicatedStorage:WaitForChild("SimulatorRemote")
+local camera = workspace.CurrentCamera
+
+-- Roblox's default camera keeps consuming mouse movement even when the cursor is visible.
+-- Freeze it while the computer UI is open and disable character controls.
+local playerScripts = player:WaitForChild("PlayerScripts")
+local playerModule = require(playerScripts:WaitForChild("PlayerModule"))
+local controls = playerModule:GetControls()
 
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 player.CameraMinZoomDistance = 0.5
@@ -12,16 +19,21 @@ player.CameraMaxZoomDistance = 0.5
 
 local function setComputerMode(enabled)
 	if enabled then
-		-- Keep the view at first-person distance, but release the cursor for UI.
+		-- Stop both character movement and the default camera while the UI is open.
+		controls:Disable()
+		camera.CameraType = Enum.CameraType.Scriptable
 		player.CameraMode = Enum.CameraMode.Classic
 		player.CameraMinZoomDistance = 0.5
 		player.CameraMaxZoomDistance = 0.5
 		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 		UserInputService.MouseIconEnabled = true
 	else
+		-- Restore normal first-person controls when the panel closes.
+		camera.CameraType = Enum.CameraType.Custom
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
 		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
 		UserInputService.MouseIconEnabled = false
-		player.CameraMode = Enum.CameraMode.LockFirstPerson
+		controls:Enable()
 	end
 end
 
