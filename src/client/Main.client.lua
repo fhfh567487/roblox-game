@@ -98,24 +98,25 @@ local questProgress=label(questPanel,"0 / 10",UDim2.new(1,-24,0,20),UDim2.fromOf
 local shortcuts=Instance.new("Frame")
 shortcuts.AnchorPoint=Vector2.new(.5,1)
 shortcuts.Position=UDim2.new(.5,0,1,-18)
-shortcuts.Size=UDim2.fromOffset(420,54)
+shortcuts.Size=UDim2.fromOffset(550,54)
 shortcuts.BackgroundTransparency=1
 shortcuts.Parent=gui
-local craftShortcut=button(shortcuts,"КРАФТ  [C]",UDim2.fromOffset(130,48),UDim2.fromOffset(0,0),blue)
-local eatShortcut=button(shortcuts,"ПОЕСТЬ  [F]",UDim2.fromOffset(130,48),UDim2.fromOffset(145,0),green)
-local attackShortcut=button(shortcuts,"АТАКА  [Q]",UDim2.fromOffset(130,48),UDim2.fromOffset(290,0),Color3.fromRGB(155,70,85))
+local craftShortcut=button(shortcuts,"КРАФТ [C]",UDim2.fromOffset(125,48),UDim2.fromOffset(0,0),blue)
+local eatShortcut=button(shortcuts,"ПОЕСТЬ [F]",UDim2.fromOffset(125,48),UDim2.fromOffset(137,0),green)
+local healShortcut=button(shortcuts,"БИНТ [H]",UDim2.fromOffset(125,48),UDim2.fromOffset(274,0),orange)
+local attackShortcut=button(shortcuts,"АТАКА [Q]",UDim2.fromOffset(125,48),UDim2.fromOffset(411,0),Color3.fromRGB(155,70,85))
 
 -- Crafting window.
 local craft=Instance.new("Frame")
 craft.AnchorPoint=Vector2.new(.5,.5)
 craft.Position=UDim2.fromScale(.5,.5)
-craft.Size=UDim2.fromOffset(520,440)
+craft.Size=UDim2.fromOffset(520,520)
 craft.BackgroundColor3=dark
 craft.Visible=false
 craft.Parent=gui
 corner(craft,18); stroke(craft,Color3.fromRGB(105,145,155),2)
 label(craft,"МАСТЕРСКАЯ ВЫЖИВШЕГО",UDim2.new(1,-70,0,34),UDim2.fromOffset(20,14),21,mint)
-label(craft,"Создавай инструменты, лечись и строй базу. Нужен верстак рядом.",UDim2.new(1,-40,0,38),UDim2.fromOffset(20,50),12,white)
+label(craft,"Инструменты и укрытие — у верстака. Готовка и отдых — рядом с костром.",UDim2.new(1,-40,0,38),UDim2.fromOffset(20,50),12,white)
 local close=button(craft,"×",UDim2.fromOffset(34,34),UDim2.new(1,-48,0,12),Color3.fromRGB(75,88,105))
 local recipeButtons={}
 local recipes={
@@ -124,12 +125,14 @@ local recipes={
  {id="CraftSpear",title="КОПЬЁ",desc="10 дерева • 5 камня • 4 волокна",color=Color3.fromRGB(155,105,185)},
  {id="CraftBandage",title="БИНТ",desc="3 волокна • 2 ягоды",color=orange},
  {id="BuildShelter",title="ПОСТРОИТЬ УКРЫТИЕ",desc="30 дерева • 15 камня",color=Color3.fromRGB(145,100,65)},
+ {id="CookFood",title="ПРИГОТОВИТЬ ЕДУ",desc="2 ягоды • 1 волокно • у костра",color=Color3.fromRGB(185,105,55)},
+ {id="Rest",title="ОТДОХНУТЬ У КОСТРА",desc="Восстановить здоровье • у костра",color=Color3.fromRGB(85,145,145)},
 }
 for i,recipe in ipairs(recipes) do
- local row=(i-1)%3
- local col=math.floor((i-1)/3)
+ local row=(i-1)%4
+ local col=math.floor((i-1)/4)
  local x=20+col*250
- local y=105+row*94
+ local y=98+row*94
  local b=button(craft,recipe.title.."\n"..recipe.desc,UDim2.fromOffset(230,82),UDim2.fromOffset(x,y),recipe.color)
  b.TextSize=13
  b.MouseButton1Click:Connect(function() remote:FireServer(recipe.id) end)
@@ -184,12 +187,8 @@ local function render(s)
  inventory.Text="Инструменты: "..table.concat(tools,", ")
 end
 
-craftShortcut.MouseButton1Click:Connect(function()
- if latest then
-  if not latest then return end
- end
-end)
 eatShortcut.MouseButton1Click:Connect(function() remote:FireServer("Eat") end)
+healShortcut.MouseButton1Click:Connect(function() remote:FireServer("Bandage") end)
 attackShortcut.MouseButton1Click:Connect(function() remote:FireServer("Attack") end)
 
 UserInputService.InputBegan:Connect(function(input,processed)
