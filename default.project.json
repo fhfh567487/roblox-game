@@ -1,8 +1,8 @@
 {
-  "name": "WebDeveloperSimulator",
+  "name": "IslandAfterTheStorm",
   "tree": {
     "$className": "DataModel",
-    "Workspace": {},
+    "Workspace": { "$path": "src/world" },
     "ServerScriptService": { "$path": "src/server" },
     "StarterPlayer": { "StarterPlayerScripts": { "$path": "src/client" } }
   }
