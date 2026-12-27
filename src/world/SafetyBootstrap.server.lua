@@ -118,6 +118,8 @@ if not island:FindFirstChild("IslandGrass") then
  end
 end
 
+island:SetAttribute("MapReady", true)
+
 local function protectCharacter(character)
  local root = character:WaitForChild("HumanoidRootPart", 12)
  if not root then return end
