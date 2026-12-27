@@ -1,41 +1,29 @@
 name: Build Roblox place
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Install Rojo
-        shell: bash
         run: |
-          set -euo pipefail
           curl -fL "https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip" -o /tmp/rojo.zip
-          mkdir -p /tmp/rojo
           unzip -o /tmp/rojo.zip -d /tmp/rojo
           sudo install /tmp/rojo/rojo /usr/local/bin/rojo
           rojo --version
-
-      - name: Build binary Roblox place
+      - name: Build place
         run: rojo build default.project.json -o WebDeveloperSimulator.rbxl
-
-      - name: Publish downloadable build
+      - name: Publish latest build
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-build
           name: Web Developer Simulator — Latest Build
-          body: |
-            Готовая сборка игры для Roblox Studio.
-            Скачайте WebDeveloperSimulator.rbxl и откройте файл в Roblox Studio.
+          body: "Готовая сборка для Roblox Studio. Скачайте WebDeveloperSimulator.rbxl."
           files: WebDeveloperSimulator.rbxl
           make_latest: true
         env:

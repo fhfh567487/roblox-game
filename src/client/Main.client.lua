@@ -1,185 +1,50 @@
-local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
-
-local player = Players.LocalPlayer
-local remote = ReplicatedStorage:WaitForChild("SimulatorRemote")
-local camera = workspace.CurrentCamera
-
--- Roblox's default camera keeps consuming mouse movement even when the cursor is visible.
--- Freeze it while the computer UI is open and disable character controls.
-local playerScripts = player:WaitForChild("PlayerScripts")
-local playerModule = require(playerScripts:WaitForChild("PlayerModule"))
-local controls = playerModule:GetControls()
-
-player.CameraMode = Enum.CameraMode.LockFirstPerson
-player.CameraMinZoomDistance = 0.5
-player.CameraMaxZoomDistance = 0.5
-
-local function setComputerMode(enabled)
-	if enabled then
-		-- Stop both character movement and the default camera while the UI is open.
-		controls:Disable()
-		camera.CameraType = Enum.CameraType.Scriptable
-		player.CameraMode = Enum.CameraMode.Classic
-		player.CameraMinZoomDistance = 0.5
-		player.CameraMaxZoomDistance = 0.5
-		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
-		UserInputService.MouseIconEnabled = true
-	else
-		-- Restore normal first-person controls when the panel closes.
-		camera.CameraType = Enum.CameraType.Custom
-		player.CameraMode = Enum.CameraMode.LockFirstPerson
-		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
-		UserInputService.MouseIconEnabled = false
-		controls:Enable()
-	end
+local Players=game:GetService("Players")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local UserInputService=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local remote=ReplicatedStorage:WaitForChild("SimulatorRemote")
+local playerModule=require(player:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule"))
+local controls=playerModule:GetControls()
+player.CameraMode=Enum.CameraMode.LockFirstPerson
+local gui=Instance.new("ScreenGui"); gui.Name="WebDevHUD"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local function corner(x,r) local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,r); c.Parent=x end
+local function label(parent,text,size,pos,font,color)
+ local x=Instance.new("TextLabel"); x.BackgroundTransparency=1; x.Text=text; x.Size=size; x.Position=pos
+ x.Font=Enum.Font.GothamBold; x.TextSize=font; x.TextColor3=color; x.TextXAlignment=Enum.TextXAlignment.Left; x.Parent=parent; return x
 end
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "WebDeveloperSimulatorUI"
-gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
-gui.Parent = player:WaitForChild("PlayerGui")
-
-local function corner(instance, radius)
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, radius)
-	c.Parent = instance
+local hud=Instance.new("Frame"); hud.Size=UDim2.fromOffset(300,112); hud.Position=UDim2.fromOffset(20,20); hud.BackgroundColor3=Color3.fromRGB(28,38,56); hud.Parent=gui; corner(hud,15)
+label(hud,"WEB DEV STUDIO",UDim2.new(1,-24,0,26),UDim2.fromOffset(14,8),16,Color3.fromRGB(100,235,190))
+local stats=label(hud,"$100  •  LEVEL 1",UDim2.new(1,-24,0,26),UDim2.fromOffset(14,39),18,Color3.new(1,1,1))
+local details=label(hud,"XP 0  •  PC 1  •  Staff 0",UDim2.new(1,-24,0,22),UDim2.fromOffset(14,72),13,Color3.fromRGB(195,210,225))
+local panel=Instance.new("Frame"); panel.AnchorPoint=Vector2.new(.5,.5); panel.Position=UDim2.fromScale(.5,.53); panel.Size=UDim2.fromOffset(460,400); panel.BackgroundColor3=Color3.fromRGB(28,38,56); panel.Visible=false; panel.Parent=gui; corner(panel,20)
+local heading=label(panel,"YOUR DEVELOPMENT DESK",UDim2.new(1,-70,0,35),UDim2.fromOffset(22,15),22,Color3.new(1,1,1))
+local order=label(panel,"ORDER: Loading...",UDim2.new(1,-40,0,30),UDim2.fromOffset(22,60),17,Color3.fromRGB(100,235,190))
+local reward=label(panel,"Reward: --",UDim2.new(1,-40,0,25),UDim2.fromOffset(22,93),14,Color3.fromRGB(210,220,235))
+local status=label(panel,"Ready to code.",UDim2.new(1,-40,0,24),UDim2.fromOffset(22,123),13,Color3.fromRGB(255,210,125))
+local latest
+local function button(txt,y,color,callback)
+ local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-44,0,45); b.Position=UDim2.fromOffset(22,y); b.BackgroundColor3=color; b.Text=txt; b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=15; b.Parent=panel; corner(b,11); b.MouseButton1Click:Connect(callback); return b
 end
-
-local function stroke(instance, color, thickness)
-	local s = Instance.new("UIStroke")
-	s.Color = color
-	s.Thickness = thickness
-	s.Parent = instance
+local work=button("BUILD WEBSITE",165,Color3.fromRGB(45,175,135),function() if latest and not latest.working then remote:FireServer("Work") end end)
+local pc=button("UPGRADE PC",220,Color3.fromRGB(80,115,205),function() remote:FireServer("UpgradePC") end)
+local office=button("EXPAND OFFICE",275,Color3.fromRGB(155,105,205),function() remote:FireServer("ExpandOffice") end)
+local hire=button("HIRE DEVELOPER",330,Color3.fromRGB(205,125,65),function() remote:FireServer("Hire") end)
+local close=Instance.new("TextButton"); close.Size=UDim2.fromOffset(34,34); close.Position=UDim2.new(1,-46,0,12); close.Text="X"; close.Font=Enum.Font.GothamBold; close.TextColor3=Color3.new(1,1,1); close.BackgroundColor3=Color3.fromRGB(70,80,100); close.Parent=panel; corner(close,9)
+local function setPanel(open)
+ panel.Visible=open
+ if open then controls:Disable(); workspace.CurrentCamera.CameraType=Enum.CameraType.Scriptable; UserInputService.MouseBehavior=Enum.MouseBehavior.Default; UserInputService.MouseIconEnabled=true
+ else workspace.CurrentCamera.CameraType=Enum.CameraType.Custom; UserInputService.MouseBehavior=Enum.MouseBehavior.LockCenter; UserInputService.MouseIconEnabled=false; controls:Enable() end
 end
-
-local function makeLabel(parent, text, size, position, fontSize, color, bold)
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Text = text
-	label.Size = size
-	label.Position = position
-	label.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
-	label.TextSize = fontSize
-	label.TextColor3 = color
-	label.TextXAlignment = Enum.TextXAlignment.Left
-	label.Parent = parent
-	return label
+close.MouseButton1Click:Connect(function() setPanel(false) end)
+UserInputService.InputBegan:Connect(function(input,processed) if not processed and input.KeyCode==Enum.KeyCode.Escape and panel.Visible then setPanel(false) end end)
+local function render(s,msg)
+ if not s then return end; latest=s
+ stats.Text="$"..s.cash.."  •  LEVEL "..s.level
+ details.Text="XP "..s.xp.."  •  PC "..s.pc.."  •  Staff "..s.employees.."  •  Office "..s.office
+ order.Text="ORDER: "..s.orderName; reward.Text="Reward: $"..s.reward.."  •  "..s.orderXp.." XP"
+ status.Text=msg or (s.working and "Building your website..." or "Ready to code.")
+ work.Text=s.working and "BUILDING..." or "BUILD WEBSITE"
+ pc.Text="UPGRADE PC  •  $"..s.pcCost; office.Text="EXPAND OFFICE  •  $"..s.officeCost; hire.Text="HIRE DEVELOPER  •  $"..s.employeeCost
 end
-
-local hud = Instance.new("Frame")
-hud.Name = "HUD"
-hud.Size = UDim2.fromOffset(310, 112)
-hud.Position = UDim2.fromOffset(22, 22)
-hud.BackgroundColor3 = Color3.fromRGB(31, 39, 57)
-hud.BackgroundTransparency = 0.08
-hud.Parent = gui
-corner(hud, 16)
-stroke(hud, Color3.fromRGB(91, 211, 183), 2)
-
-local title = makeLabel(hud, "WEB DEV  •  STUDIO", UDim2.new(1, -28, 0, 28), UDim2.fromOffset(14, 10), 16, Color3.fromRGB(105, 235, 198), true)
-local stats = makeLabel(hud, "$100   •   LEVEL 1", UDim2.new(1, -28, 0, 25), UDim2.fromOffset(14, 43), 17, Color3.fromRGB(255, 255, 255), true)
-local xp = makeLabel(hud, "XP: 0 / 100", UDim2.new(1, -28, 0, 20), UDim2.fromOffset(14, 74), 13, Color3.fromRGB(190, 202, 220), false)
-
-local panel = Instance.new("Frame")
-panel.Name = "ComputerPanel"
-panel.AnchorPoint = Vector2.new(0.5, 0.5)
-panel.Position = UDim2.fromScale(0.5, 0.53)
-panel.Size = UDim2.fromOffset(440, 350)
-panel.BackgroundColor3 = Color3.fromRGB(31, 39, 57)
-panel.Visible = false
-panel.Parent = gui
-corner(panel, 22)
-stroke(panel, Color3.fromRGB(91, 211, 183), 2)
-
-local panelTitle = makeLabel(panel, "Your workspace", UDim2.new(1, -40, 0, 38), UDim2.fromOffset(22, 18), 25, Color3.fromRGB(255, 255, 255), true)
-local order = makeLabel(panel, "ORDER: Simple landing page", UDim2.new(1, -44, 0, 30), UDim2.fromOffset(22, 72), 17, Color3.fromRGB(105, 235, 198), true)
-local reward = makeLabel(panel, "Reward: $65  •  25 XP", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 106), 14, Color3.fromRGB(215, 222, 235), false)
-local timeLabel = makeLabel(panel, "Computer speed: 10 seconds", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 137), 14, Color3.fromRGB(215, 222, 235), false)
-local status = makeLabel(panel, "Ready to build.", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 169), 14, Color3.fromRGB(255, 213, 125), false)
-
-local function makeButton(text, y, color)
-	local button = Instance.new("TextButton")
-	button.Size = UDim2.new(1, -44, 0, 48)
-	button.Position = UDim2.fromOffset(22, y)
-	button.BackgroundColor3 = color
-	button.Text = text
-	button.TextColor3 = Color3.fromRGB(255, 255, 255)
-	button.TextSize = 16
-	button.Font = Enum.Font.GothamBold
-	button.AutoButtonColor = true
-	button.Parent = panel
-	corner(button, 12)
-	return button
-end
-
-local workButton = makeButton("CREATE WEBSITE", 211, Color3.fromRGB(54, 180, 143))
-local upgradeButton = makeButton("UPGRADE PC", 270, Color3.fromRGB(93, 127, 220))
-
-local close = Instance.new("TextButton")
-close.Size = UDim2.fromOffset(34, 34)
-close.Position = UDim2.new(1, -48, 0, 14)
-close.BackgroundColor3 = Color3.fromRGB(67, 77, 99)
-close.Text = "X"
-close.TextColor3 = Color3.new(1, 1, 1)
-close.TextSize = 16
-close.Font = Enum.Font.GothamBold
-close.Parent = panel
-corner(close, 10)
-
-local latestState
-local function render(state, message)
-	if not state then return end
-	latestState = state
-	stats.Text = "$" .. tostring(state.cash) .. "   •   LEVEL " .. tostring(state.level)
-	xp.Text = "XP: " .. tostring(state.xp) .. " / " .. tostring(state.level * 100)
-	order.Text = "ORDER: " .. tostring(state.orderName)
-	reward.Text = "Reward: $" .. tostring(state.reward) .. "  •  " .. tostring(state.orderXp) .. " XP"
-	timeLabel.Text = "Computer speed: " .. string.format("%.1f", state.buildTime) .. " seconds  •  PC " .. tostring(state.pcLevel)
-	upgradeButton.Text = "UPGRADE PC  •  $" .. tostring(state.upgradeCost)
-	workButton.Text = state.working and "BUILDING..." or "CREATE WEBSITE"
-	workButton.Active = not state.working
-	workButton.AutoButtonColor = not state.working
-	status.Text = message or (state.working and "Your website is being created..." or "Ready to build.")
-end
-
-workButton.MouseButton1Click:Connect(function()
-	if latestState and not latestState.working then
-		remote:FireServer("Work")
-		status.Text = "Starting your project..."
-	end
-end)
-
-upgradeButton.MouseButton1Click:Connect(function()
-	remote:FireServer("Upgrade")
-end)
-
-local function closeComputerPanel()
-	panel.Visible = false
-	setComputerMode(false)
-end
-
-close.MouseButton1Click:Connect(closeComputerPanel)
-
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-	if gameProcessed then return end
-	if input.KeyCode == Enum.KeyCode.Escape and panel.Visible then
-		closeComputerPanel()
-	end
-end)
-
-remote.OnClientEvent:Connect(function(kind, state, message)
-	if kind == "Open" then
-		panel.Visible = true
-		setComputerMode(true)
-		render(state, message)
-	elseif kind == "State" then
-		render(state, message)
-	end
-end)
-
-local hint = makeLabel(gui, "Walk to your computer  •  Press E to work", UDim2.fromOffset(420, 28), UDim2.new(0.5, -210, 1, -48), 14, Color3.fromRGB(255, 255, 255), true)
-hint.TextXAlignment = Enum.TextXAlignment.Center
+remote.OnClientEvent:Connect(function(kind,s,msg) if kind=="Open" then setPanel(true); render(s,msg) elseif kind=="State" then render(s,msg) end end)
+label(gui,"Walk to the computer and press E",UDim2.fromOffset(380,26),UDim2.new(.5,-190,1,-42),14,Color3.new(1,1,1)).TextXAlignment=Enum.TextXAlignment.Center

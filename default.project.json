@@ -2,18 +2,8 @@
   "name": "WebDeveloperSimulator",
   "tree": {
     "$className": "DataModel",
-    "Workspace": {
-      "$properties": {
-        "FilteringEnabled": true
-      }
-    },
-    "ServerScriptService": {
-      "$path": "src/server"
-    },
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "$path": "src/client"
-      }
-    }
+    "Workspace": {},
+    "ServerScriptService": { "$path": "src/server" },
+    "StarterPlayer": { "StarterPlayerScripts": { "$path": "src/client" } }
   }
 }
