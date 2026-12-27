@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roblox version="4">
+<External>null</External><External>nil</External>
+<Item class="DataModel" referent="RBX0">
+<Properties><string name="Name">WebDeveloperSimulator</string></Properties>
+<Item class="Workspace" referent="RBX1">
+<Properties><string name="Name">Workspace</string><bool name="FilteringEnabled">true</bool></Properties>
+<Item class="Part" referent="RBX32"><Properties><string name="Name">SafetyGround</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-4</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>500</X><Y>2</Y><Z>500</Z></Vector3><Color3 name="Color"><R>0.352941</R><G>0.745098</G><B>0.470588</B></Color3></Properties></Item>
+<Item class="SpawnLocation" referent="RBX2"><Properties><string name="Name">OfficeSpawn</string><bool name="Anchored">true</bool><bool name="Neutral">true</bool><bool name="Enabled">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.5</Y><Z>8</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>8</X><Y>1</Y><Z>8</Z></Vector3><Color3 name="Color"><R>0.352941</R><G>0.705882</G><B>0.470588</B></Color3></Properties></Item>
+<Item class="Folder" referent="RBX33"><Properties><string name="Name">StarterOffice</string></Properties><Item class="Part" referent="RBX10"><Properties><string name="Name">Floor</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>42</X><Y>1</Y><Z>34</Z></Vector3><Color3 name="Color"><R>0.886275</R><G>0.854902</G><B>0.776471</B></Color3></Properties></Item><Item class="Part" referent="RBX11"><Properties><string name="Name">BackWall</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>5.5</Y><Z>-17</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>42</X><Y>12</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.454902</R><G>0.745098</G><B>0.909804</B></Color3></Properties></Item><Item class="Part" referent="RBX12"><Properties><string name="Name">LeftWall</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>-21</X><Y>5.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>1</X><Y>12</Y><Z>34</Z></Vector3><Color3 name="Color"><R>0.537255</R><G>0.803922</G><B>0.937255</B></Color3></Properties></Item><Item class="Part" referent="RBX13"><Properties><string name="Name">RightWall</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>21</X><Y>5.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>1</X><Y>12</Y><Z>34</Z></Vector3><Color3 name="Color"><R>0.537255</R><G>0.803922</G><B>0.937255</B></Color3></Properties></Item><Item class="Part" referent="RBX14"><Properties><string name="Name">Ceiling</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>12</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>42</X><Y>1</Y><Z>34</Z></Vector3><Color3 name="Color"><R>0.972549</R><G>0.972549</G><B>0.933333</B></Color3></Properties></Item><Item class="Part" referent="RBX15"><Properties><string name="Name">DeskTop</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2.8</Y><Z>-8</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>10</X><Y>0.6</Y><Z>3.5</Z></Vector3><Color3 name="Color"><R>0.545098</R><G>0.356863</G><B>0.219608</B></Color3></Properties></Item><Item class="Part" referent="RBX16"><Properties><string name="Name">DeskLeg</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>-4.4</X><Y>1.4</Y><Z>-9.2</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.45</X><Y>2.8</Y><Z>0.45</Z></Vector3><Color3 name="Color"><R>0.356863</R><G>0.239216</G><B>0.168627</B></Color3></Properties></Item><Item class="Part" referent="RBX17"><Properties><string name="Name">DeskLeg</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>-4.4</X><Y>1.4</Y><Z>-6.8</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.45</X><Y>2.8</Y><Z>0.45</Z></Vector3><Color3 name="Color"><R>0.356863</R><G>0.239216</G><B>0.168627</B></Color3></Properties></Item><Item class="Part" referent="RBX18"><Properties><string name="Name">DeskLeg</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>4.4</X><Y>1.4</Y><Z>-9.2</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.45</X><Y>2.8</Y><Z>0.45</Z></Vector3><Color3 name="Color"><R>0.356863</R><G>0.239216</G><B>0.168627</B></Color3></Properties></Item><Item class="Part" referent="RBX19"><Properties><string name="Name">DeskLeg</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>4.4</X><Y>1.4</Y><Z>-6.8</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.45</X><Y>2.8</Y><Z>0.45</Z></Vector3><Color3 name="Color"><R>0.356863</R><G>0.239216</G><B>0.168627</B></Color3></Properties></Item><Item class="Part" referent="RBX20"><Properties><string name="Name">Monitor</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.15</Y><Z>-9.1</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>3.2</X><Y>2.2</Y><Z>0.35</Z></Vector3><Color3 name="Color"><R>0.164706</R><G>0.188235</G><B>0.227451</B></Color3></Properties></Item><Item class="Part" referent="RBX21"><Properties><string name="Name">MonitorScreen</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.18</Y><Z>-8.88</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>2.85</X><Y>1.82</Y><Z>0.08</Z></Vector3><Color3 name="Color"><R>0.364706</R><G>0.862745</G><B>0.721569</B></Color3><bool name="CanCollide">false</bool></Properties></Item><Item class="Part" referent="RBX22"><Properties><string name="Name">MonitorStand</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>3.15</Y><Z>-9</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.45</X><Y>0.75</Y><Z>0.45</Z></Vector3><Color3 name="Color"><R>0.235294</R><G>0.254902</G><B>0.294118</B></Color3></Properties></Item><Item class="Part" referent="RBX23"><Properties><string name="Name">Keyboard</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>3.2</Y><Z>-6.9</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>2.8</X><Y>0.18</Y><Z>0.85</Z></Vector3><Color3 name="Color"><R>0.188235</R><G>0.203922</G><B>0.239216</B></Color3></Properties></Item><Item class="Part" referent="RBX24"><Properties><string name="Name">ChairSeat</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>1.7</Y><Z>-3.2</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>2.4</X><Y>0.45</Y><Z>2.2</Z></Vector3><Color3 name="Color"><R>0.960784</R><G>0.545098</G><B>0.239216</B></Color3></Properties></Item><Item class="Part" referent="RBX25"><Properties><string name="Name">ChairBack</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2.9</Y><Z>-2.25</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>2.4</X><Y>2.3</Y><Z>0.4</Z></Vector3><Color3 name="Color"><R>0.960784</R><G>0.545098</G><B>0.239216</B></Color3></Properties></Item><Item class="Part" referent="RBX26"><Properties><string name="Name">ChairPole</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.85</Y><Z>-3.2</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.35</X><Y>1.3</Y><Z>0.35</Z></Vector3><Color3 name="Color"><R>0.313725</R><G>0.333333</G><B>0.372549</B></Color3></Properties></Item><Item class="Part" referent="RBX27"><Properties><string name="Name">Rug</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>0.06</Y><Z>3</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>13</X><Y>0.08</Y><Z>8</Z></Vector3><Color3 name="Color"><R>1.000000</R><G>0.745098</G><B>0.360784</B></Color3></Properties></Item><Item class="Part" referent="RBX28"><Properties><string name="Name">PlantPot</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>-15</X><Y>0.6</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>1.5</X><Y>1.2</Y><Z>1.5</Z></Vector3><Color3 name="Color"><R>0.937255</R><G>0.521569</G><B>0.349020</B></Color3></Properties></Item><Item class="Part" referent="RBX29"><Properties><string name="Name">PlantLeaves</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>-15</X><Y>2.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>2.5</X><Y>3</Y><Z>2.5</Z></Vector3><Color3 name="Color"><R>0.298039</R><G>0.709804</G><B>0.435294</B></Color3></Properties></Item><Item class="Part" referent="RBX30"><Properties><string name="Name">WindowFrame</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>20.35</X><Y>6</Y><Z>3</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.25</X><Y>5</Y><Z>9</Z></Vector3><Color3 name="Color"><R>0.980392</R><G>0.980392</G><B>0.980392</B></Color3></Properties></Item><Item class="Part" referent="RBX31"><Properties><string name="Name">WindowGlass</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool><CoordinateFrame name="CFrame"><X>20.15</X><Y>6</Y><Z>3</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="Size"><X>0.12</X><Y>4.5</Y><Z>8.5</Z></Vector3><Color3 name="Color"><R>0.537255</R><G>0.854902</G><B>1.000000</B></Color3><float name="Transparency">0.35</float><bool name="CanCollide">false</bool></Properties></Item></Item>
+</Item>
+<Item class="ServerScriptService" referent="RBX3"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX4"><Properties><bool name="Disabled">false</bool><string name="Name">Main</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local remote = ReplicatedStorage:FindFirstChild("SimulatorRemote")
+if not remote then
+	remote = Instance.new("RemoteEvent")
+	remote.Name = "SimulatorRemote"
+	remote.Parent = ReplicatedStorage
+end
+
+local CONFIG = {
+	StartingCash = 100,
+	StartingBuildTime = 10,
+	MinimumBuildTime = 1,
+	UpgradeBaseCost = 150,
+	UpgradeCostMultiplier = 1.65,
+}
+
+local playerData = {}
+local currentOrders = {}
+local getState
+local working = {}
+
+local function makePart(parent, name, size, position, color, material)
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.Position = position
+	part.Anchored = true
+	part.Color = color
+	part.Material = material or Enum.Material.SmoothPlastic
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Parent = parent
+	return part
+end
+
+local function buildOffice()
+
+	-- Safety ground: prevents falling even if the office build is delayed.
+	local safetyGround = workspace:FindFirstChild("SafetyGround")
+	if safetyGround then safetyGround:Destroy() end
+	safetyGround = Instance.new("Part")
+	safetyGround.Name = "SafetyGround"
+	safetyGround.Size = Vector3.new(500, 2, 500)
+	safetyGround.Position = Vector3.new(0, -4, 0)
+	safetyGround.Anchored = true
+	safetyGround.Color = Color3.fromRGB(90, 190, 120)
+	safetyGround.Material = Enum.Material.Grass
+	safetyGround.Parent = workspace
+
+	-- Always create a known spawn point on the safety ground.
+	local guaranteedSpawn = workspace:FindFirstChild("OfficeSpawn")
+	if not guaranteedSpawn then
+		guaranteedSpawn = Instance.new("SpawnLocation")
+		guaranteedSpawn.Name = "OfficeSpawn"
+	end
+	guaranteedSpawn.Size = Vector3.new(8, 1, 8)
+	guaranteedSpawn.Position = Vector3.new(0, 0.5, 8)
+	guaranteedSpawn.Anchored = true
+	guaranteedSpawn.Neutral = true
+	guaranteedSpawn.Enabled = true
+	guaranteedSpawn.Parent = workspace
+	local old = workspace:FindFirstChild("StarterOffice")
+	if old then old:Destroy() end
+
+	local office = Instance.new("Folder")
+	office.Name = "StarterOffice"
+	office.Parent = workspace
+
+	local floor = makePart(office, "Floor", Vector3.new(42, 1, 34), Vector3.new(0, -0.5, 0), Color3.fromRGB(226, 218, 198), Enum.Material.WoodPlanks)
+	makePart(office, "BackWall", Vector3.new(42, 12, 1), Vector3.new(0, 5.5, -17), Color3.fromRGB(116, 190, 232))
+	makePart(office, "LeftWall", Vector3.new(1, 12, 34), Vector3.new(-21, 5.5, 0), Color3.fromRGB(137, 205, 239))
+	makePart(office, "RightWall", Vector3.new(1, 12, 34), Vector3.new(21, 5.5, 0), Color3.fromRGB(137, 205, 239))
+	makePart(office, "Ceiling", Vector3.new(42, 1, 34), Vector3.new(0, 12, 0), Color3.fromRGB(248, 248, 238))
+
+	-- Desk, legs, monitor and keyboard.
+	makePart(office, "DeskTop", Vector3.new(10, 0.6, 3.5), Vector3.new(0, 2.8, -8), Color3.fromRGB(139, 91, 56), Enum.Material.Wood)
+	for _, x in ipairs({-4.4, 4.4}) do
+		for _, z in ipairs({-9.2, -6.8}) do
+			makePart(office, "DeskLeg", Vector3.new(0.45, 2.8, 0.45), Vector3.new(x, 1.4, z), Color3.fromRGB(91, 61, 43), Enum.Material.Wood)
+		end
+	end
+	makePart(office, "Monitor", Vector3.new(3.2, 2.2, 0.35), Vector3.new(0, 4.15, -9.1), Color3.fromRGB(42, 48, 58), Enum.Material.SmoothPlastic)
+	local screen = makePart(office, "MonitorScreen", Vector3.new(2.85, 1.82, 0.08), Vector3.new(0, 4.18, -8.88), Color3.fromRGB(93, 220, 184), Enum.Material.Neon)
+	screen.CanCollide = false
+	makePart(office, "MonitorStand", Vector3.new(0.45, 0.75, 0.45), Vector3.new(0, 3.15, -9), Color3.fromRGB(60, 65, 75))
+	makePart(office, "Keyboard", Vector3.new(2.8, 0.18, 0.85), Vector3.new(0, 3.2, -6.9), Color3.fromRGB(48, 52, 61))
+
+	local chair = makePart(office, "ChairSeat", Vector3.new(2.4, 0.45, 2.2), Vector3.new(0, 1.7, -3.2), Color3.fromRGB(245, 139, 61))
+	makePart(office, "ChairBack", Vector3.new(2.4, 2.3, 0.4), Vector3.new(0, 2.9, -2.25), Color3.fromRGB(245, 139, 61))
+	makePart(office, "ChairPole", Vector3.new(0.35, 1.3, 0.35), Vector3.new(0, 0.85, -3.2), Color3.fromRGB(80, 85, 95), Enum.Material.Metal)
+
+	-- Colorful details.
+	makePart(office, "Rug", Vector3.new(13, 0.08, 8), Vector3.new(0, 0.06, 3), Color3.fromRGB(255, 190, 92), Enum.Material.Fabric)
+	makePart(office, "PlantPot", Vector3.new(1.5, 1.2, 1.5), Vector3.new(-15, 0.6, -12), Color3.fromRGB(239, 133, 89))
+	makePart(office, "PlantLeaves", Vector3.new(2.5, 3, 2.5), Vector3.new(-15, 2.5, -12), Color3.fromRGB(76, 181, 111), Enum.Material.Grass)
+	makePart(office, "WindowFrame", Vector3.new(0.25, 5, 9), Vector3.new(20.35, 6, 3), Color3.fromRGB(250, 250, 250))
+	makePart(office, "WindowGlass", Vector3.new(0.12, 4.5, 8.5), Vector3.new(20.15, 6, 3), Color3.fromRGB(137, 218, 255), Enum.Material.Glass)
+
+	local spawn = workspace:FindFirstChildOfClass("SpawnLocation")
+	if not spawn then
+		spawn = Instance.new("SpawnLocation")
+		spawn.Name = "OfficeSpawn"
+		spawn.Size = Vector3.new(5, 1, 5)
+		spawn.Position = Vector3.new(0, 0.5, 8)
+		spawn.Anchored = true
+		spawn.Neutral = true
+		spawn.Parent = workspace
+	end
+
+	local promptPart = makePart(office, "ComputerInteraction", Vector3.new(4, 3, 3), Vector3.new(0, 4.1, -7.3), Color3.new(1, 1, 1))
+	promptPart.Transparency = 1
+	promptPart.CanCollide = false
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Work"
+	prompt.ObjectText = "Your computer"
+	prompt.KeyboardKeyCode = Enum.KeyCode.E
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 10
+	prompt.Parent = promptPart
+	prompt.Triggered:Connect(function(player)
+		remote:FireClient(player, "Open", getState(player))
+	end)
+end
+
+local function getOrder(level)
+	local orders = {
+		{ name = "Simple landing page", reward = 65, xp = 25, minLevel = 1 },
+		{ name = "Local cafe website", reward = 90, xp = 35, minLevel = 1 },
+		{ name = "Personal blog", reward = 135, xp = 50, minLevel = 2 },
+		{ name = "Online shop", reward = 220, xp = 75, minLevel = 4 },
+		{ name = "Company website", reward = 340, xp = 110, minLevel = 7 },
+		{ name = "Web platform", reward = 550, xp = 160, minLevel = 10 },
+	}
+	local available = {}
+	for _, order in ipairs(orders) do
+		if level &gt;= order.minLevel then
+			table.insert(available, order)
+		end
+	end
+	return available[math.random(1, #available)]
+end
+
+getState = function(player)
+	local data = playerData[player]
+	if not data then return nil end
+	local order = currentOrders[player]
+	local upgradeCost = math.floor(CONFIG.UpgradeBaseCost * (CONFIG.UpgradeCostMultiplier ^ (data.pcLevel - 1)))
+	local buildTime = math.max(CONFIG.MinimumBuildTime, CONFIG.StartingBuildTime - ((data.pcLevel - 1) * 1.5))
+	return {
+		cash = data.cash,
+		xp = data.xp,
+		level = data.level,
+		pcLevel = data.pcLevel,
+		buildTime = buildTime,
+		upgradeCost = upgradeCost,
+		orderName = order and order.name or "No active order",
+		reward = order and order.reward or 0,
+		orderXp = order and order.xp or 0,
+		working = working[player] == true,
+	}
+end
+
+local function sendState(player, message)
+	remote:FireClient(player, "State", getState(player), message)
+end
+
+local function updateLevel(data)
+	while data.xp &gt;= data.level * 100 do
+		data.xp -= data.level * 100
+		data.level += 1
+	end
+end
+
+local function startWork(player)
+	local data = playerData[player]
+	if not data or working[player] then return end
+	local order = currentOrders[player]
+	if not order then return end
+
+	working[player] = true
+	local duration = math.max(CONFIG.MinimumBuildTime, CONFIG.StartingBuildTime - ((data.pcLevel - 1) * 1.5))
+	sendState(player, "Building your website...")
+	task.wait(duration)
+
+	if not player.Parent or not playerData[player] then
+		working[player] = nil
+		return
+	end
+
+	data.cash += order.reward
+	data.xp += order.xp
+	updateLevel(data)
+	currentOrders[player] = getOrder(data.level)
+	working[player] = false
+	sendState(player, "Website delivered! +" .. order.reward .. " coins")
+end
+
+remote.OnServerEvent:Connect(function(player, action)
+	local data = playerData[player]
+	if not data then return end
+
+	if action == "Work" then
+		task.spawn(startWork, player)
+	elseif action == "Upgrade" then
+		if working[player] then return end
+		local cost = math.floor(CONFIG.UpgradeBaseCost * (CONFIG.UpgradeCostMultiplier ^ (data.pcLevel - 1)))
+		if data.cash &lt; cost then
+			sendState(player, "Not enough coins for this upgrade.")
+			return
+		end
+		data.cash -= cost
+		data.pcLevel += 1
+		sendState(player, "PC upgraded! Website creation is faster.")
+	elseif action == "Refresh" then
+		sendState(player)
+	end
+end)
+
+Players.PlayerAdded:Connect(function(player)
+	playerData[player] = {
+		cash = CONFIG.StartingCash,
+		xp = 0,
+		level = 1,
+		pcLevel = 1,
+	}
+	currentOrders[player] = getOrder(1)
+
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+	local cash = Instance.new("IntValue")
+	cash.Name = "Cash"
+	cash.Value = CONFIG.StartingCash
+	cash.Parent = leaderstats
+
+	task.spawn(function()
+		while player.Parent and playerData[player] do
+			cash.Value = playerData[player].cash
+			task.wait(0.5)
+		end
+	end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	playerData[player] = nil
+	currentOrders[player] = nil
+	working[player] = nil
+end)
+
+buildOffice()
+</ProtectedString></Properties></Item></Item>
+<Item class="ReplicatedStorage" referent="RBX5"><Properties><string name="Name">ReplicatedStorage</string></Properties></Item>
+<Item class="StarterPlayer" referent="RBX6"><Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX7"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX8"><Properties><bool name="Disabled">false</bool><string name="Name">Main</string><ProtectedString name="Source">local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local remote = ReplicatedStorage:WaitForChild("SimulatorRemote")
+local camera = workspace.CurrentCamera
+
+-- Roblox's default camera keeps consuming mouse movement even when the cursor is visible.
+-- Freeze it while the computer UI is open and disable character controls.
+local playerScripts = player:WaitForChild("PlayerScripts")
+local playerModule = require(playerScripts:WaitForChild("PlayerModule"))
+local controls = playerModule:GetControls()
+
+player.CameraMode = Enum.CameraMode.LockFirstPerson
+player.CameraMinZoomDistance = 0.5
+player.CameraMaxZoomDistance = 0.5
+
+local function setComputerMode(enabled)
+	if enabled then
+		-- Stop both character movement and the default camera while the UI is open.
+		controls:Disable()
+		camera.CameraType = Enum.CameraType.Scriptable
+		player.CameraMode = Enum.CameraMode.Classic
+		player.CameraMinZoomDistance = 0.5
+		player.CameraMaxZoomDistance = 0.5
+		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+		UserInputService.MouseIconEnabled = true
+	else
+		-- Restore normal first-person controls when the panel closes.
+		camera.CameraType = Enum.CameraType.Custom
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
+		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+		UserInputService.MouseIconEnabled = false
+		controls:Enable()
+	end
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "WebDeveloperSimulatorUI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function corner(instance, radius)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	c.Parent = instance
+end
+
+local function stroke(instance, color, thickness)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	s.Parent = instance
+end
+
+local function makeLabel(parent, text, size, position, fontSize, color, bold)
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Text = text
+	label.Size = size
+	label.Position = position
+	label.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+	label.TextSize = fontSize
+	label.TextColor3 = color
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Parent = parent
+	return label
+end
+
+local hud = Instance.new("Frame")
+hud.Name = "HUD"
+hud.Size = UDim2.fromOffset(310, 112)
+hud.Position = UDim2.fromOffset(22, 22)
+hud.BackgroundColor3 = Color3.fromRGB(31, 39, 57)
+hud.BackgroundTransparency = 0.08
+hud.Parent = gui
+corner(hud, 16)
+stroke(hud, Color3.fromRGB(91, 211, 183), 2)
+
+local title = makeLabel(hud, "WEB DEV  •  STUDIO", UDim2.new(1, -28, 0, 28), UDim2.fromOffset(14, 10), 16, Color3.fromRGB(105, 235, 198), true)
+local stats = makeLabel(hud, "$100   •   LEVEL 1", UDim2.new(1, -28, 0, 25), UDim2.fromOffset(14, 43), 17, Color3.fromRGB(255, 255, 255), true)
+local xp = makeLabel(hud, "XP: 0 / 100", UDim2.new(1, -28, 0, 20), UDim2.fromOffset(14, 74), 13, Color3.fromRGB(190, 202, 220), false)
+
+local panel = Instance.new("Frame")
+panel.Name = "ComputerPanel"
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+panel.Position = UDim2.fromScale(0.5, 0.53)
+panel.Size = UDim2.fromOffset(440, 350)
+panel.BackgroundColor3 = Color3.fromRGB(31, 39, 57)
+panel.Visible = false
+panel.Parent = gui
+corner(panel, 22)
+stroke(panel, Color3.fromRGB(91, 211, 183), 2)
+
+local panelTitle = makeLabel(panel, "Your workspace", UDim2.new(1, -40, 0, 38), UDim2.fromOffset(22, 18), 25, Color3.fromRGB(255, 255, 255), true)
+local order = makeLabel(panel, "ORDER: Simple landing page", UDim2.new(1, -44, 0, 30), UDim2.fromOffset(22, 72), 17, Color3.fromRGB(105, 235, 198), true)
+local reward = makeLabel(panel, "Reward: $65  •  25 XP", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 106), 14, Color3.fromRGB(215, 222, 235), false)
+local timeLabel = makeLabel(panel, "Computer speed: 10 seconds", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 137), 14, Color3.fromRGB(215, 222, 235), false)
+local status = makeLabel(panel, "Ready to build.", UDim2.new(1, -44, 0, 24), UDim2.fromOffset(22, 169), 14, Color3.fromRGB(255, 213, 125), false)
+
+local function makeButton(text, y, color)
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1, -44, 0, 48)
+	button.Position = UDim2.fromOffset(22, y)
+	button.BackgroundColor3 = color
+	button.Text = text
+	button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	button.TextSize = 16
+	button.Font = Enum.Font.GothamBold
+	button.AutoButtonColor = true
+	button.Parent = panel
+	corner(button, 12)
+	return button
+end
+
+local workButton = makeButton("CREATE WEBSITE", 211, Color3.fromRGB(54, 180, 143))
+local upgradeButton = makeButton("UPGRADE PC", 270, Color3.fromRGB(93, 127, 220))
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(34, 34)
+close.Position = UDim2.new(1, -48, 0, 14)
+close.BackgroundColor3 = Color3.fromRGB(67, 77, 99)
+close.Text = "X"
+close.TextColor3 = Color3.new(1, 1, 1)
+close.TextSize = 16
+close.Font = Enum.Font.GothamBold
+close.Parent = panel
+corner(close, 10)
+
+local latestState
+local function render(state, message)
+	if not state then return end
+	latestState = state
+	stats.Text = "$" .. tostring(state.cash) .. "   •   LEVEL " .. tostring(state.level)
+	xp.Text = "XP: " .. tostring(state.xp) .. " / " .. tostring(state.level * 100)
+	order.Text = "ORDER: " .. tostring(state.orderName)
+	reward.Text = "Reward: $" .. tostring(state.reward) .. "  •  " .. tostring(state.orderXp) .. " XP"
+	timeLabel.Text = "Computer speed: " .. string.format("%.1f", state.buildTime) .. " seconds  •  PC " .. tostring(state.pcLevel)
+	upgradeButton.Text = "UPGRADE PC  •  $" .. tostring(state.upgradeCost)
+	workButton.Text = state.working and "BUILDING..." or "CREATE WEBSITE"
+	workButton.Active = not state.working
+	workButton.AutoButtonColor = not state.working
+	status.Text = message or (state.working and "Your website is being created..." or "Ready to build.")
+end
+
+workButton.MouseButton1Click:Connect(function()
+	if latestState and not latestState.working then
+		remote:FireServer("Work")
+		status.Text = "Starting your project..."
+	end
+end)
+
+upgradeButton.MouseButton1Click:Connect(function()
+	remote:FireServer("Upgrade")
+end)
+
+local function closeComputerPanel()
+	panel.Visible = false
+	setComputerMode(false)
+end
+
+close.MouseButton1Click:Connect(closeComputerPanel)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.Escape and panel.Visible then
+		closeComputerPanel()
+	end
+end)
+
+remote.OnClientEvent:Connect(function(kind, state, message)
+	if kind == "Open" then
+		panel.Visible = true
+		setComputerMode(true)
+		render(state, message)
+	elseif kind == "State" then
+		render(state, message)
+	end
+end)
+
+local hint = makeLabel(gui, "Walk to your computer  •  Press E to work", UDim2.fromOffset(420, 28), UDim2.new(0.5, -210, 1, -48), 14, Color3.fromRGB(255, 255, 255), true)
+hint.TextXAlignment = Enum.TextXAlignment.Center
+</ProtectedString></Properties></Item></Item>
+</Item>
+</Item>
+</roblox>
