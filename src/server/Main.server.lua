@@ -65,7 +65,7 @@ local function makeTree(x, z, scale)
   local stats = profiles[player]
   if stats then
    stats.wood += math.random(3,6)
-   player.leaderstats.Дерево.Value = stats.wood
+   player.leaderstats:FindFirstChild("Дерево").Value = stats.wood
    remote:FireClient(player, "Notice", "Ты собрал древесину!")
   end
   prompt.Enabled = false
@@ -93,7 +93,7 @@ local function makeRock(x,z)
   local stats = profiles[player]
   if stats then
    stats.stone += math.random(2,4)
-   player.leaderstats.Камень.Value = stats.stone
+   player.leaderstats:FindFirstChild("Камень").Value = stats.stone
    remote:FireClient(player, "Notice", "Ты добыл камень!")
   end
   prompt.Enabled = false
@@ -203,8 +203,8 @@ local function placeShelter(player)
   return
  end
  d.wood-=20; d.stone-=10; d.shelter=true
- player.leaderstats.Дерево.Value=d.wood
- player.leaderstats.Камень.Value=d.stone
+ player.leaderstats:FindFirstChild("Дерево").Value=d.wood
+ player.leaderstats:FindFirstChild("Камень").Value=d.stone
  local model=Instance.new("Model"); model.Name="YourShelter_"..player.UserId; model.Parent=world
  local x,z=34,42
  makePart("ShelterFloor",Vector3.new(18,1,14),Vector3.new(x,1,z),Color3.fromRGB(130,91,55),Enum.Material.Wood,model)
@@ -247,8 +247,8 @@ Players.PlayerAdded:Connect(function(player)
    -- Reimburse the stored construction cost before calling the normal builder.
    d.wood+=20
    d.stone+=10
-   player.leaderstats.Дерево.Value=d.wood
-   player.leaderstats.Камень.Value=d.stone
+   player.leaderstats:FindFirstChild("Дерево").Value=d.wood
+   player.leaderstats:FindFirstChild("Камень").Value=d.stone
    d.shelter=false
    placeShelter(player)
   end
