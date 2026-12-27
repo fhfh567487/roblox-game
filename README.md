@@ -1,30 +1,34 @@
-# Web Developer Simulator
+# Остров после катастрофы — Roblox Survival
 
-A playable Roblox Studio simulator project built with Luau and Rojo.
+Мультяшная survival-игра: исследуй остров, собирай древесину и камень, строй первое укрытие и развивай свою базу.
 
-## Gameplay
-- Bright cartoon office generated automatically at server start, with a guaranteed spawn and workstation.
-- First-person movement; walk to the computer and press **E**.
-- Complete client website orders to earn coins and XP; level progression unlocks better-paying contracts.
-- Upgrade your PC to reduce build time.
-- Expand your office and hire developers for a bonus on every delivery.
-- Cash, XP, level, PC, office and employee progress are saved with Roblox DataStoreService (periodic, leave and shutdown saves).
+## Уже реализовано
+- Большой остров с травяной поверхностью, скалами, холмами, пальмами, каменными жилами, океаном и лагерем.
+- Сбор дерева и камня через ProximityPrompt (клавиша **E**).
+- Верстак и строительство укрытия за 20 дерева и 10 камня.
+- Интерфейс с отображением ресурсов и подсказками.
+- Сохранение ресурсов и факта постройки укрытия через DataStoreService.
+- Серверная обработка сбора и строительства.
 
-## Open and run
-1. Install Roblox Studio and Rojo 7.8.1 (CLI and Studio plugin).
-2. Clone this repository and run `rojo serve` in its folder.
-3. In Roblox Studio, open a Baseplate and connect the Rojo plugin.
-4. Press **Play**. Publish the place and enable **Game Settings → Security → Enable Studio Access to API Services** to test DataStore saving in Studio.
-5. For a downloadable place file, open the repository's **Actions** tab and wait for **Build Roblox place** to finish; the workflow publishes `WebDeveloperSimulator.rbxl` as the `latest-build` release.
+## Важно: безопасное появление
+Игровая карта строится сервером при запуске. Под всей игровой зоной находится большая закреплённая коллизионная основа 520×14 studs, сверху — сплошной слой травы. SpawnLocation стоит прямо над землёй. После каждого появления персонаж дополнительно переносится на безопасную точку над стартовой площадкой. По периметру есть невидимые стены, чтобы случайно не уйти с острова.
 
-## Controls
-- WASD: move; mouse: look.
-- E: interact with the computer.
-- Escape: close the computer panel.
+## Запуск
+1. Открой проект в Roblox Studio через Rojo или скачай собранный `.rbxl` из GitHub Releases.
+2. Нажми **Play** — карта генерируется автоматически.
+3. Подойди к пальме или каменной жиле и удерживай **E**.
+4. Подойди к верстаку в лагере и нажми **E**, чтобы открыть меню строительства.
+5. Для сохранений опубликуй игру и включи **Game Settings → Security → Enable Studio Access to API Services**.
 
-## Structure
-- `src/server/Main.server.lua`: world, orders, progression, server-side purchase checks, DataStore saving.
-- `src/client/Main.client.lua`: first-person controls and UI.
-- `default.project.json`: Rojo mapping.
+## Управление
+- WASD — движение.
+- Мышь — камера.
+- E — собирать ресурсы / взаимодействовать.
+- Кнопки интерфейса — построить укрытие.
 
-Note: the source is committed here; Roblox Studio runtime testing and publishing the experience to Roblox still require opening the generated place in Studio.
+## Файлы
+- `src/server/Main.server.lua` — генерация карты, ресурсы, постройка и сохранения.
+- `src/client/Main.client.lua` — HUD и меню строительства.
+- `default.project.json` — Rojo project mapping.
+
+Проверка генерации выполняется сборкой Rojo. Полноценный игровой Play Test и проверка DataStore в Roblox Studio требуют запуска проекта в Studio.
