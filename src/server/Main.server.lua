@@ -18,6 +18,8 @@ if not Island then
  Island.Name = "IslandEnvironment"
  Island.Parent = workspace
 end
+local mapWaitStart = os.clock()
+while Island:GetAttribute("MapReady") ~= true and os.clock()-mapWaitStart < 25 do task.wait(0.1) end
 
 local Profiles = {}
 local LastAction = {}
@@ -281,19 +283,23 @@ local function attachWorldInteractions()
  for _,obj in ipairs(Island:GetDescendants()) do
   if obj:IsA("BasePart") then
    if obj.Name == "PalmTrunk" or obj.Name == "Trunk" then
-    local prompt = addPrompt(obj,"Срубить дерево","Пальма",0.7,function(player)
+    local prompt
+    prompt = addPrompt(obj,"Срубить дерево","Пальма",0.7,function(player)
      gather(player,obj,"wood",prompt)
     end)
    elseif obj.Name == "StoneBoulder" or obj.Name == "StoneDeposit" then
-    local prompt = addPrompt(obj,"Добыть камень","Каменная жила",0.7,function(player)
+    local prompt
+    prompt = addPrompt(obj,"Добыть камень","Каменная жила",0.7,function(player)
      gather(player,obj,"stone",prompt)
     end)
    elseif obj.Name:match("^BerryBush_") then
-    local prompt = addPrompt(obj,"Собрать ягоды","Ягодный куст",0.35,function(player)
+    local prompt
+    prompt = addPrompt(obj,"Собрать ягоды","Ягодный куст",0.35,function(player)
      gather(player,obj,"berries",prompt)
     end)
    elseif obj.Name:match("^FiberPlant_") then
-    local prompt = addPrompt(obj,"Собрать волокно","Растение",0.35,function(player)
+    local prompt
+    prompt = addPrompt(obj,"Собрать волокно","Растение",0.35,function(player)
      gather(player,obj,"fiber",prompt)
     end)
    elseif obj.Name == "Workbench" then
@@ -301,16 +307,8 @@ local function attachWorldInteractions()
      Remote:FireClient(player,"OpenCraft",stateFor(player))
     end)
    elseif obj.Name == "CampfireGlow" then
-    addPrompt(obj,"Отдохнуть","Костёр",0.5,function(player)
-     local d = Profiles[player]
-     local h = playerHumanoid(player)
-     if not d or not h then return end
-     if os.clock() - d.lastRest < 20 then notify(player,"Костёр ещё не успел прогреться.") return end
-     d.lastRest = os.clock()
-     h.Health = math.min(h.MaxHealth,h.Health+18)
-     d.hunger = math.min(100,d.hunger+5)
-     notify(player,"Ты отдохнул у костра. +18 здоровья.")
-     sendState(player)
+    addPrompt(obj,"Открыть костёр","Приготовить еду и отдохнуть",0.4,function(player)
+     Remote:FireClient(player,"OpenCampfire",stateFor(player))
     end)
    end
   end
@@ -417,6 +415,30 @@ local function useFood(player)
  sendState(player)
 end
 
+local function cookFood(player)
+ local d=Profiles[player]
+ if not d then return end
+ if not nearNamedPart(player,"CampfireGlow",22) then notify(player,"Готовить еду можно только у костра.") return end
+ if d.berries<2 or d.fiber<1 then notify(player,"Нужно 2 ягоды и 1 волокно.") return end
+ d.berries-=2; d.fiber-=1; d.cookedFood+=1
+ awardXP(player,5)
+ notify(player,"Готовая еда приготовлена. Она утоляет голод сильнее ягод.")
+ sendState(player)
+end
+
+local function restAtCampfire(player)
+ local d=Profiles[player]
+ local h=playerHumanoid(player)
+ if not d or not h then return end
+ if not nearNamedPart(player,"CampfireGlow",22) then notify(player,"Отдохнуть можно только у костра.") return end
+ if os.clock()-d.lastRest<20 then notify(player,"Костёр ещё не успел прогреться.") return end
+ d.lastRest=os.clock()
+ h.Health=math.min(h.MaxHealth,h.Health+18)
+ d.hunger=math.min(100,d.hunger+5)
+ notify(player,"Ты отдохнул у костра. +18 здоровья.")
+ sendState(player)
+end
+
 local function useBandage(player)
  local d=Profiles[player]
  local h=playerHumanoid(player)
@@ -477,6 +499,10 @@ Remote.OnServerEvent:Connect(function(player, action)
   buildShelter(player,false)
  elseif action=="Eat" then
   useFood(player)
+ elseif action=="CookFood" then
+  cookFood(player)
+ elseif action=="Rest" then
+  restAtCampfire(player)
  elseif action=="Bandage" then
   useBandage(player)
  elseif action=="Attack" then
@@ -543,6 +569,10 @@ end)
 
 -- Ensure the safety script has created the environment before we bind gameplay.
 buildExtraGatherables()
+Island:WaitForChild("IslandGrass",10)
+Island:WaitForChild("CampfireGlow",10)
+Island:WaitForChild("Workbench",10)
+task.wait(0.5)
 attachWorldInteractions()
 
 -- Day/night cycle: one full Roblox day lasts ten real minutes.
