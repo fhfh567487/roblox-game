@@ -17,14 +17,14 @@ jobs:
           sudo install /tmp/rojo/rojo /usr/local/bin/rojo
           rojo --version
       - name: Build place
-        run: rojo build default.project.json -o WebDeveloperSimulator.rbxl
+        run: rojo build default.project.json -o IslandAfterTheStorm.rbxl
       - name: Publish latest build
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-build
-          name: Web Developer Simulator — Latest Build
-          body: "Готовая сборка для Roblox Studio. Скачайте WebDeveloperSimulator.rbxl."
-          files: WebDeveloperSimulator.rbxl
+          name: Island After The Storm — Latest Build
+          body: "Готовая survival-игра для Roblox Studio. Скачайте IslandAfterTheStorm.rbxl."
+          files: IslandAfterTheStorm.rbxl
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
